@@ -2,7 +2,7 @@
 
 Công cụ web tra cứu và hỗ trợ sửa chữa TIU dành cho nhóm **TRB-CMT – Intel Products Vietnam**: thông tin TIU / IPN, tìm channel fail từ test data, tra pin / channel và xem trực quan trên pinmap.
 
-**Phiên bản:** 2.2.2 · **Build:** 2026-11-28
+**Phiên bản:** 2.2.3 · **Build:** 2026-12-05
 
 ## Chức năng
 

@@ -10,7 +10,7 @@
     
     
 <script type="module">
-async function __trunkInitializer(init, source, sourceSize, initializer, initWithObject) {
+async function __trunkInitializer(init, source, sourceSize, initializer, initWithObject, compressAlgorithm) {
   if (initializer === undefined) {
     return await init(initWithObject ? { module_or_path: source } : source);
   }
@@ -23,13 +23,19 @@ async function __trunkInitializer(init, source, sourceSize, initializer, initWit
 
   const response = fetch(source)
       .then((response) => {
-        const reader = response.body.getReader();
         const headers = response.headers;
         const status = response.status;
         const statusText = response.statusText;
 
         const total = sourceSize;
         let current = 0;
+
+        let reader = undefined;
+        if (compressAlgorithm) {
+          reader = response.body.pipeThrough(new DecompressionStream(compressAlgorithm)).getReader();
+        } else {
+          reader = response.body.getReader();
+        }
 
         const stream = new ReadableStream({
           start(controller) {
@@ -75,10 +81,10 @@ async function __trunkInitializer(init, source, sourceSize, initializer, initWit
 }
 
 
-import init, * as bindings from './trb-helper-f00d9207e31df5d7.js';
+import init, * as bindings from './trb-helper-16cc3cacf3ce04f9.js';
 import initializer from './loader-3d5b1aca03400880.js';
 
-const wasm = await __trunkInitializer(init, './trb-helper-f65301767e5eea17_bg.wasm', 10459643, initializer(), true);
+const wasm = await __trunkInitializer(init, './trb-helper-bb934df06c1af136_bg.wasm', 10460531, initializer(), true);
 
 
 window.wasmBindings = bindings;
@@ -162,7 +168,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
             color: #f2f2f2;
         }
     </style>
-<link rel="modulepreload" href="./trb-helper-f00d9207e31df5d7.js" crossorigin="anonymous"><link rel="modulepreload" href="./loader-3d5b1aca03400880.js" crossorigin="anonymous"><link rel="preload" href="./trb-helper-f65301767e5eea17_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./trb-helper-16cc3cacf3ce04f9.js" crossorigin="anonymous"><link rel="modulepreload" href="./loader-3d5b1aca03400880.js" crossorigin="anonymous"><link rel="preload" href="./trb-helper-bb934df06c1af136_bg.wasm" crossorigin="anonymous" as="fetch" type="application/wasm"></head>
 <body>
     <div id="cmt-loader" role="status" aria-label="Loading TRB Helper">
         <div class="loader-logo">
