@@ -1,8 +1,8 @@
 # TRB Helper (CMT-TRB)
 
-Công cụ web tra cứu và hỗ trợ sửa chữa TIU dành cho nhóm **TRB-CMT – Intel Products Vietnam**: thông tin TIU / IPN, tìm channel fail từ test data, tra pin / channel và xem trực quan trên pinmap.
+Công cụ web tra cứu và hỗ trợ sửa chữa TIU dành cho nhóm **TRB-CMT – Intel Products Vietnam**: thông tin TIU / IPN, tìm channel fail từ test data, tra pin / channel và xem trực quan trên pinmap, đọc / ghi EEPROM TIU, lịch ca làm việc.
 
-**Phiên bản:** 2.2.3 · **Build:** 2026-12-09
+**Phiên bản:** 2.2.3 · **Build:** 2026-12-10
 
 ## Chức năng
 
@@ -11,11 +11,13 @@ Công cụ web tra cứu và hỗ trợ sửa chữa TIU dành cho nhóm **TRB-C
 | **Trang Chủ** | Thống kê số sản phẩm / thành viên / công cụ / IPN; lối tắt tới các công cụ và **Bản Đồ Module** (sơ đồ khu vực, tìm module theo tên, tự định vị khu TRB-CMT). |
 | **TRB-CMT** | Danh sách thành viên: WWID, điện thoại, gửi mail, chat Teams, trang Workers. |
 | **Thông Tin TIU** | Thông tin từng TIU: tên TIU trái/phải, sản phẩm chạy được, Part Number, Pogo Pin, Socket, linh kiện… Mở **pinmap đầy đủ** hoặc từng **group pin** đã tô sẵn. Linh kiện trùng IPN có thể bấm để xem chi tiết. |
-| **Tìm Channel Fail** | Dán test data (nhiều Part) hoặc nạp file từ `\\ssfile1.ss.intel.com\cmtdata\prod\Lot_Operation`. Lấy FailData / Composite / StrgVal / FailPins / từ khoá tuỳ chọn, tự nhận diện sản phẩm từ TIU, tra ra Pin – Channel – Linh kiện – vị trí HiFix. Lọc theo sản phẩm → TIU → Site → Bin, loại trừ channel / data bằng mẫu `*`, sao chép danh sách pin theo site và xem pin fail trên pinmap. |
+| **Tìm Channel Fail** | Dán test data (nhiều Part) hoặc nạp file test data (nơi lấy file: xem panel ⓘ của tab). Lấy FailData / Composite / StrgVal / FailPins / từ khoá tuỳ chọn, tự nhận diện sản phẩm từ TIU, tra ra Pin – Channel – Linh kiện – vị trí HiFix. Lọc theo sản phẩm → TIU → Site → Bin, loại trừ channel / data bằng mẫu `*`, sao chép danh sách pin theo site và xem pin fail trên pinmap. |
 | **Công Cụ Pinmap** | Nạp file `.cfg`, `.xlsx` (CRES / MTP) hoặc `.pinmap`, tự xoay / chuẩn hoá toạ độ, xem bảng pin và vẽ pinmap. |
 | **Trợ Giúp Pin Finder** | Dán danh sách từ web Pin Finder, lấy cột Position, sao chép danh sách và tô màu trên pinmap của sản phẩm đã chọn. |
 | **Dữ Liệu Channels** | Chọn sản phẩm / site / channel → bảng Pin, Linh kiện, HiFix và tô màu trên pinmap. |
 | **Dữ Liệu Pins** | Chọn sản phẩm / site / pin → bảng Channel, Linh kiện, HiFix và tô màu trên pinmap. |
+| **TIU EEPROM** | Đọc / ghi EEPROM thông tin TIU (tên TIU, Part Number, serial, bộ đếm…) qua **PICkit Serial Analyzer**, thay cho TIUEEPROM.exe: chọn map EEPROM, sửa từng trường (kiểm tra độ dài / ký tự), ghi xong tự đọc lại để kiểm tra; dump / dò map; nhập, sửa, lưu map XML riêng. Cần Chrome hoặc Edge (WebHID). |
+| **Lịch Ca Làm Việc** | Lịch ca của TRBV8, Manpower và Intel: 3 tháng liền nhau kèm WW, âm lịch và ngày lễ; bấm vào ô ca để xem chi tiết ngày. |
 | **Thông Tin IPN** | Danh sách IPN thường dùng (Pogo Pin, socket, vật tư…) và các TIU dùng chung. |
 | **Web Thường Dùng** | Lối tắt tới các trang nội bộ hay dùng. |
 | **Thông Tin** | Thông tin tool owner, tiến độ công cụ và lịch sử phiên bản. |
@@ -32,6 +34,7 @@ Dùng chung cho mọi công cụ, hiển thị như một tab (thanh công cụ 
 
 - Tô màu pin được chọn, thêm pin tuỳ chọn, xoá màu; sao chép danh sách pin đang tô.
 - Lật ngang / dọc, xoay trái / phải, tăng / giảm khoảng cách pin, zoom bằng con lăn, kéo để di chuyển.
+- **Hoàn tác / làm lại** bằng Ctrl+Z / Ctrl+Y (văn bản, hình vẽ, lật / xoay, khoảng cách pin).
 - **Chèn văn bản** (nhấp đúp): font (kể cả font hệ thống trên Chrome / Edge 103+), cỡ, màu, **B** / *I* / U, căn lề, khung nền / viền.
 - **Vẽ hình**: đường thẳng nhiều đoạn (có mũi tên), đa giác đều, elip, đường tròn; chọn / di chuyển / chỉnh điểm.
 - **Lưu ảnh** PNG và **lưu dữ liệu** `.pinmap` (gồm cả văn bản và hình đã vẽ; mở lại được bằng Công Cụ Pinmap).
@@ -40,13 +43,13 @@ Dùng chung cho mọi công cụ, hiển thị như một tab (thanh công cụ 
 
 - 4 ngôn ngữ: Tiếng Việt, English, 中文, Bahasa Melayu.
 - Giao diện tối / sáng; ngôn ngữ, theme và trạng thái thu gọn sidebar được ghi nhớ.
-- Dùng được trên điện thoại (menu dạng ngăn kéo).
+- Dùng được trên điện thoại (menu dạng ngăn kéo) và bằng bàn phím.
 
 ## Sử dụng
 
-Mở trang GitHub Pages của repo này. Lần đầu trình duyệt tải khoảng 12 MB (phần lớn là ảnh TIU / IPN dạng WebP, đã nằm sẵn trong ứng dụng); các lần sau dùng bộ nhớ đệm.
+Mở trang GitHub Pages của repo này. Lần đầu trình duyệt tải khoảng 1,5 MB rồi chạy ngay; ảnh TIU / IPN và ảnh hướng dẫn chỉ tải khi cần xem. Các lần sau dùng bộ nhớ đệm.
 
-Yêu cầu trình duyệt hỗ trợ WebAssembly: Chrome / Edge / Firefox / Safari bản hiện hành. Mọi xử lý (đọc test data, đọc Excel…) diễn ra ngay trên máy, không gửi dữ liệu đi đâu.
+Yêu cầu trình duyệt hỗ trợ WebAssembly: Chrome / Edge / Firefox / Safari bản hiện hành (riêng **TIU EEPROM** cần Chrome / Edge). Mọi xử lý (đọc test data, đọc Excel…) diễn ra ngay trên máy, không gửi dữ liệu đi đâu.
 
 ## Bản desktop (dự phòng offline)
 

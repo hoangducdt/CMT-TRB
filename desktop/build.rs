@@ -1,4 +1,4 @@
-//! Nhúng các file của bản web đã build (index.html, *.js, *.wasm, *.svg, ảnh hướng dẫn `guides/*.bin`) vào exe.
+//! Nhúng các file của bản web đã build (index.html, *.js, *.wasm, *.svg, ảnh hướng dẫn `guides/*.bin`, ảnh dữ liệu `images/*.bin`) vào exe.
 //! Thư mục web: biến môi trường `TRB_SITE_DIR`, mặc định là thư mục cha (gốc repo release).
 
 use std::env;
@@ -35,7 +35,7 @@ fn main() {
     let site = site.canonicalize().unwrap_or_else(|e| panic!("Không tìm thấy thư mục web '{}': {e}", site.display()));
     println!("cargo:rerun-if-changed={}", site.display());
 
-    // Các file ở gốc + thư mục ảnh hướng dẫn `guides/` (tệp đã xáo trộn, app tải khi mở tab Hướng dẫn)
+    // Các file ở gốc + thư mục ảnh hướng dẫn `guides/` và ảnh dữ liệu `images/` (tệp đã xáo trộn, app tải khi cần)
     let list = |dir: &PathBuf, exts: &[&str]| -> Vec<PathBuf> {
         fs::read_dir(dir)
             .map(|r| {
@@ -47,6 +47,7 @@ fn main() {
     };
     let mut files = list(&site, &["html", "js", "wasm", "svg", "css", "png", "ico"]);
     files.extend(list(&site.join("guides"), &["bin"]));
+    files.extend(list(&site.join("images"), &["bin"]));
     files.sort();
     assert!(files.iter().any(|p| p.file_name().is_some_and(|n| n == "index.html")), "Thiếu index.html trong '{}'", site.display());
 

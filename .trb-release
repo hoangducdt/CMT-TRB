@@ -1,3 +1,3 @@
-Project release do web/release.ps1 tạo — không sửa tay.
+Project release do CI (web/release/package.sh) tạo — không sửa tay.
 version=2.2.3
-date=2026-12-09
+date=2026-12-10
