@@ -1,7 +1,5 @@
 name: Deploy GitHub Pages
 
-# Repo này chỉ chứa file đã build sẵn (index.html, *.js, *.wasm) → không cần bước build,
-# chỉ đóng gói nguyên thư mục gốc và đẩy lên GitHub Pages.
 on:
   push:
     branches: [main]

@@ -1,6 +1,3 @@
-//! Cầu nối HID cho tab TIU EEPROM: mở PICkit Serial Analyzer (04D8:0036) bằng HID gốc (`hidapi`),
-//! nhận lệnh từ `hid_shim.js` qua IPC và đẩy input report ngược lại trang bằng `evaluate_script`.
-
 use hidapi::HidApi;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -8,15 +5,11 @@ use std::sync::mpsc::{Sender, channel};
 use std::thread;
 use tao::event_loop::EventLoopProxy;
 
-/// PICkit Serial Analyzer (khớp `tiueeprom/pksa.rs`).
 const VENDOR_ID: u16 = 0x04D8;
 const PRODUCT_ID: u16 = 0x0036;
 
-/// Sự kiện gửi về vòng lặp chính (nơi giữ webview).
 pub enum UserEvent {
-    /// Tin nhắn IPC từ trang: `id|op|arg`.
     Ipc(String),
-    /// Đoạn script cần chạy trong trang.
     Script(String),
 }
 
@@ -32,7 +25,6 @@ pub struct Bridge {
 }
 
 impl Bridge {
-    /// Xử lý một lệnh từ trang; trả script phản hồi.
     pub fn handle(&mut self, msg: &str, proxy: &EventLoopProxy<UserEvent>) -> String {
         let mut parts = msg.splitn(3, '|');
         let id = parts.next().unwrap_or("0").parse::<u64>().unwrap_or(0);
@@ -61,7 +53,6 @@ impl Bridge {
         self.api.as_mut().ok_or_else(|| "HID không khả dụng".to_string())
     }
 
-    /// Thông tin PICkit đang cắm (JSON) hoặc `null`.
     fn find(&mut self) -> Result<String, String> {
         let api = self.api()?;
         api.refresh_devices().map_err(|e| e.to_string())?;
@@ -84,7 +75,6 @@ impl Bridge {
         let stop = Arc::new(AtomicBool::new(false));
         let stop2 = stop.clone();
         let proxy = proxy.clone();
-        // Luồng I/O riêng: ghi các report chờ gửi, đọc input report (chờ tối đa 5 ms mỗi vòng)
         thread::spawn(move || {
             let mut buf = [0u8; 65];
             while !stop2.load(Ordering::Relaxed) {
@@ -101,7 +91,6 @@ impl Bridge {
                         let _ = proxy.send_event(UserEvent::Script(js));
                     }
                     Err(_) => {
-                        // Rút cáp hoặc thiết bị lỗi
                         let _ = proxy.send_event(UserEvent::Script("window.__trbHid&&window.__trbHid.gone()".into()));
                         return;
                     }
@@ -118,7 +107,6 @@ impl Bridge {
         }
     }
 
-    /// `arg` = `reportId:hex`; hidapi cần byte đầu là report ID.
     fn send(&mut self, arg: &str) -> Result<(), String> {
         let (rid, data) = arg.split_once(':').ok_or("Report không hợp lệ")?;
         let mut out = vec![rid.parse::<u8>().map_err(|e| e.to_string())?];
@@ -142,7 +130,6 @@ fn unhex(s: &str) -> Option<Vec<u8>> {
     (0..s.len()).step_by(2).map(|i| u8::from_str_radix(s.get(i..i + 2)?, 16).ok()).collect()
 }
 
-/// Chuỗi JS an toàn (chỉ dùng cho thông báo lỗi / tên thiết bị).
 fn js_str(s: &str) -> String {
     let mut out = String::from("\"");
     for c in s.chars() {

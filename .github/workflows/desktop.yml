@@ -1,8 +1,5 @@
 name: Desktop app
 
-# Build "TRB Helper.exe" (Windows, WebView2) từ chính các file web trong repo này (nhúng vào exe),
-# rồi đính kèm TRB-Helper-Desktop.zip vào GitHub Release v<version> (version lấy từ .trb-release).
-# Nút "Tải bản desktop" của trang chủ trỏ tới releases/latest/download/TRB-Helper-Desktop.zip.
 on:
   push:
     branches: [main]

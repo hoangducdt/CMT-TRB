@@ -2,7 +2,7 @@
 
 Công cụ web tra cứu và hỗ trợ sửa chữa TIU dành cho nhóm **TRB-CMT – Intel Products Vietnam**: thông tin TIU / IPN, tìm channel fail từ test data, tra pin / channel và xem trực quan trên pinmap, đọc / ghi EEPROM TIU, lịch ca làm việc.
 
-**Phiên bản:** 2.2.3 · **Build:** 2026-12-10
+**Phiên bản:** 2.3.0 · **Build:** 2026-12-29
 
 ## Chức năng
 
@@ -17,6 +17,7 @@ Công cụ web tra cứu và hỗ trợ sửa chữa TIU dành cho nhóm **TRB-C
 | **Dữ Liệu Channels** | Chọn sản phẩm / site / channel → bảng Pin, Linh kiện, HiFix và tô màu trên pinmap. |
 | **Dữ Liệu Pins** | Chọn sản phẩm / site / pin → bảng Channel, Linh kiện, HiFix và tô màu trên pinmap. |
 | **TIU EEPROM** | Đọc / ghi EEPROM thông tin TIU (tên TIU, Part Number, serial, bộ đếm…) qua **PICkit Serial Analyzer**, thay cho TIUEEPROM.exe: chọn map EEPROM, sửa từng trường (kiểm tra độ dài / ký tự), ghi xong tự đọc lại để kiểm tra; dump / dò map; nhập, sửa, lưu map XML riêng. Cần Chrome hoặc Edge (WebHID). |
+| **CRES Self-Test** | Nạp `CRES_Self_Test_Report.txt` của CRESHost (CR-2600, board EM-0125): tổng số pin pass / open / fail, bản đồ 24 HDR; bấm vào HDR để xem từng pin, bấm vào pin để xem 4 pin của mạch đo, điện trở và sai số. |
 | **Lịch Ca Làm Việc** | Lịch ca của TRBV8, Manpower và Intel: 3 tháng liền nhau kèm WW, âm lịch và ngày lễ; bấm vào ô ca để xem chi tiết ngày. |
 | **Thông Tin IPN** | Danh sách IPN thường dùng (Pogo Pin, socket, vật tư…) và các TIU dùng chung. |
 | **Web Thường Dùng** | Lối tắt tới các trang nội bộ hay dùng. |
@@ -58,6 +59,10 @@ Khi trang web không truy cập được, dùng bản desktop cho Windows 10 / 1
 - Ứng dụng có cửa sổ riêng, chứa sẵn toàn bộ trang, không cần mạng và không cần cài đặt (dùng Microsoft Edge WebView2 có sẵn trong Windows).
 - Đủ các chức năng như bản web, kể cả **TIU EEPROM** (kết nối PICkit Serial Analyzer trực tiếp qua USB).
 - Cài đặt và map EEPROM đã lưu nằm ở `%LOCALAPPDATA%\TRB Helper`.
+
+## Báo lỗi
+
+Nhắn người bảo trì qua email hoặc Teams ở trang **Thông Tin** của ứng dụng. Lỗi bảo mật: đừng mở issue công khai, hãy nhắn riêng và ghi rõ phiên bản, các bước tái hiện.
 
 ## Tác giả
 

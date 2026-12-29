@@ -1,4 +1,3 @@
-// Trunk initializer: hiển thị tiến độ tải file .wasm trên màn hình loader.
 export default function initializer() {
   const setStatus = (text) => {
     const el = document.getElementById('loader-status');
@@ -17,7 +16,6 @@ export default function initializer() {
         setStatus(`Loading application... ${mb(current)} MB`);
         return;
       }
-      // 90% cho phần tải, 10% còn lại cho bước khởi tạo giao diện
       setProgress((current / total) * 90);
       setStatus(`Loading application... ${mb(current)} / ${mb(total)} MB`);
     },

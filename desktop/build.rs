@@ -1,6 +1,3 @@
-//! Nhúng các file của bản web đã build (index.html, *.js, *.wasm, *.svg, ảnh hướng dẫn `guides/*.bin`, ảnh dữ liệu `images/*.bin`) vào exe.
-//! Thư mục web: biến môi trường `TRB_SITE_DIR`, mặc định là thư mục cha (gốc repo release).
-
 use std::env;
 use std::fmt::Write as _;
 use std::fs;
@@ -21,7 +18,6 @@ fn mime(name: &str) -> &'static str {
 }
 
 fn main() {
-    // Icon của exe (chỉ khi build cho Windows; cần rc.exe của Windows SDK — có sẵn trên runner windows-latest)
     println!("cargo:rerun-if-changed=icon.ico");
     if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
         && env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc")
@@ -35,7 +31,6 @@ fn main() {
     let site = site.canonicalize().unwrap_or_else(|e| panic!("Không tìm thấy thư mục web '{}': {e}", site.display()));
     println!("cargo:rerun-if-changed={}", site.display());
 
-    // Các file ở gốc + thư mục ảnh hướng dẫn `guides/` và ảnh dữ liệu `images/` (tệp đã xáo trộn, app tải khi cần)
     let list = |dir: &PathBuf, exts: &[&str]| -> Vec<PathBuf> {
         fs::read_dir(dir)
             .map(|r| {

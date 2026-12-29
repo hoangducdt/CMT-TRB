@@ -1,11 +1,3 @@
-//! TRB Helper bản desktop — dự phòng dùng offline khi trang web không truy cập được.
-//!
-//! App có cửa sổ riêng (WebView2 có sẵn trên Windows 10/11, không mở trình duyệt). Toàn bộ bản web
-//! (index.html, .js, .wasm) được nhúng vào exe lúc build và phục vụ qua giao thức nội bộ `trb`
-//! (`http://trb.localhost/` trên Windows) → không cần mạng, không mở cổng mạng nào.
-//! WebView2 không có hộp chọn thiết bị WebHID → tab TIU EEPROM dùng cầu nối HID gốc (`hid.rs`, `hid_shim.js`).
-//! Dữ liệu trình duyệt (ngôn ngữ, theme, map EEPROM đã lưu…) nằm ở `%LOCALAPPDATA%\TRB Helper`.
-
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
 use std::borrow::Cow;
@@ -24,13 +16,10 @@ use hid::{Bridge, UserEvent};
 
 include!(concat!(env!("OUT_DIR"), "/site.rs"));
 
-/// `navigator.hid` giả lập (TIU EEPROM) — chạy trước mọi script của trang.
 const HID_SHIM: &str = include_str!("hid_shim.js");
 
-/// Icon cửa sổ / taskbar: 64×64 RGBA thô (sinh từ favicon cùng lúc với icon.ico).
 const WINDOW_ICON: &[u8] = include_bytes!("../icon.rgba");
 
-/// Trang đầu: giao thức tuỳ biến `trb` (Windows ánh xạ sang `http://trb.localhost/`).
 #[cfg(windows)]
 const START_URL: &str = "http://trb.localhost/";
 #[cfg(not(windows))]
@@ -57,7 +46,6 @@ fn main() -> wry::Result<()> {
         .with_ipc_handler(move |req| {
             let _ = ipc_proxy.send_event(UserEvent::Ipc(req.body().clone()));
         })
-        // Link ra ngoài (mail, Teams, trang web…) mở bằng ứng dụng mặc định của hệ thống
         .with_navigation_handler(|url| {
             if is_internal(&url) {
                 return true;
@@ -98,7 +86,6 @@ fn main() -> wry::Result<()> {
     })
 }
 
-/// Trả file đã nhúng theo đường dẫn của yêu cầu.
 fn serve(req: &Request<Vec<u8>>) -> Response<Cow<'static, [u8]>> {
     let path = match req.uri().path() {
         "" | "/" => "/index.html",
@@ -120,14 +107,11 @@ fn not_found() -> Response<Cow<'static, [u8]>> {
     r
 }
 
-/// URL thuộc chính app (trang nội bộ, blob / data của ảnh và tệp tải xuống).
 fn is_internal(url: &str) -> bool {
     ["http://trb.localhost", "https://trb.localhost", "trb://", "blob:", "data:", "about:"].iter().any(|p| url.starts_with(p))
 }
 
-/// Mở URL bằng ứng dụng mặc định (trình duyệt, Outlook, Teams…).
 fn open_external(url: &str) {
-    // Chỉ chuyển các giao thức an toàn cho hệ điều hành
     if !["http://", "https://", "mailto:", "msteams:"].iter().any(|p| url.starts_with(p)) {
         return;
     }
@@ -143,7 +127,6 @@ fn open_external(url: &str) {
     }
 }
 
-/// Thư mục dữ liệu của WebView2 (localStorage, cache…), giữ nguyên giữa các lần mở.
 fn data_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)

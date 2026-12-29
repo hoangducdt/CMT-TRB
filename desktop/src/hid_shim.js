@@ -1,6 +1,3 @@
-// navigator.hid giả lập cho app desktop: WebView2 không có hộp chọn thiết bị WebHID, nên app tự mở
-// PICkit Serial Analyzer bằng HID gốc của Windows và chuyển tiếp qua IPC. Chỉ cài đúng phần API mà
-// tab TIU EEPROM dùng (requestDevice / getDevices / open / close / sendReport / inputreport / disconnect).
 (() => {
   if (!window.ipc) return;
   const pending = new Map();
