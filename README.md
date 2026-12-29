@@ -60,6 +60,8 @@ Khi trang web không truy cập được, dùng bản desktop cho Windows 10 / 1
 - Đủ các chức năng như bản web, kể cả **TIU EEPROM** (kết nối PICkit Serial Analyzer trực tiếp qua USB).
 - Cài đặt và map EEPROM đã lưu nằm ở `%LOCALAPPDATA%\TRB Helper`.
 
+Không muốn chạy exe: tải `TRB-Helper-HTML.zip` cũng trong mục Releases, giải nén rồi nhấp đúp `TRB Helper.html` để mở bằng Chrome / Edge. Tệp chứa sẵn toàn bộ trang (khoảng 47 MB), không cần mạng.
+
 ## Báo lỗi
 
 Nhắn người bảo trì qua email hoặc Teams ở trang **Thông Tin** của ứng dụng. Lỗi bảo mật: đừng mở issue công khai, hãy nhắn riêng và ghi rõ phiên bản, các bước tái hiện.

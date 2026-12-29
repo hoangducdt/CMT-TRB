@@ -36,6 +36,9 @@ jobs:
           Copy-Item desktop/HuongDan.txt 'pkg/TRB Helper/HuongDan.txt'
           Copy-Item LICENSE 'pkg/TRB Helper/LICENSE.txt'
           Compress-Archive -Path 'pkg/TRB Helper' -DestinationPath TRB-Helper-Desktop.zip -Force
+          node desktop/single-html.js 'pkg/TRB Helper.html' .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path 'pkg/TRB Helper.html' -DestinationPath TRB-Helper-HTML.zip -Force
           "TAG=v$version" >> $env:GITHUB_ENV
 
       - name: Release
@@ -44,8 +47,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" TRB-Helper-Desktop.zip --clobber
+            gh release upload "$TAG" TRB-Helper-Desktop.zip TRB-Helper-HTML.zip --clobber
           else
-            gh release create "$TAG" TRB-Helper-Desktop.zip --target "$GITHUB_SHA" --title "TRB Helper $TAG" \
-              --notes "TRB Helper bản desktop (Windows 10/11) — dự phòng dùng offline khi trang web không truy cập được. Tải TRB-Helper-Desktop.zip, giải nén và mở TRB Helper.exe."
+            gh release create "$TAG" TRB-Helper-Desktop.zip TRB-Helper-HTML.zip --target "$GITHUB_SHA" --title "TRB Helper $TAG" \
+              --notes "TRB Helper bản desktop (Windows 10/11) — dự phòng dùng offline khi trang web không truy cập được. Tải TRB-Helper-Desktop.zip, giải nén và mở TRB Helper.exe. TRB-Helper-HTML.zip: cùng nội dung trong một tệp HTML, giải nén rồi nhấp đúp để mở bằng Chrome / Edge."
           fi
